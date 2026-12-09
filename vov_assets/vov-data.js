@@ -4,11 +4,22 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-10 00:38（microCMS）
+   最終同期: 2026-12-10 00:45（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [],
   events: [
+  {
+    "id": "j8x4evcvo",
+    "date": "2026-12-24",
+    "tag": "イベント",
+    "title": "VOVクリスマス自主企画イベント",
+    "text": "19:00 キャンドルサービス　19:40-20:40　ゴスペルコンサート　",
+    "image": "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/e0f786316be24bac9f9687352dad3432/VOV%20Christmas%20Night%20%E6%9C%AC%E3%83%81%E3%83%A9%E3%82%B7.png?w=1600&q=80",
+    "time": "19:00-",
+    "place": "在日大韓基督教会　名古屋教会　7F",
+    "link": "vov_schedule.html#events"
+  },
   {
     "id": "rhwf_4eid",
     "date": "2026-12-26",
