@@ -4,7 +4,7 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-09 17:20（microCMS）
+   最終同期: 2026-12-09 18:02（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [],
@@ -31,6 +31,19 @@ window.VOV_DATA = {
   }
 ],
   posts: [
+  {
+    "id": "qjyeu1giqp",
+    "date": "2026-08-29",
+    "title": "ラニーラッカー 75TH BIRTHDAY CONCERT",
+    "image": "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/b21d67aaed33428ca4c28477f53b678c/IMG_5478.JPG?w=1600&q=80",
+    "body": "VOVの創設者、ラニーラッカー氏のBirthday Live！東京新大久保の大きな教会に、全国からたくさんのクワイアとお客さんが集まりました。VOVもラニーさんとの思い出と感謝を思い巡らせながら、この空間を楽しみお祝いしました。75歳とは思えないエネルギーが心からも身体からも溢れるラニーさん。日本にゴスペルを広めてくださって、私たちに集まって歌う楽しさを教えてくださってありがとうございます！全国にはラニーさんの子どもクワイア&孫クワイアがたくさん。ラニーさんの祝福を祈りつつ、また次VOVリハでもお会いできる機会を楽しみにしています。",
+    "photos": [
+      "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/2b5fd2f058744d809b1ed95735e735ab/IMG_4962.JPG?w=1600&q=80",
+      "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/852dc3cbd5c24fc281f10e643c84b2c0/IMG_4960.JPG?w=1600&q=80",
+      "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/5b26c7da2f8f43e7a662561e33ffd44d/IMG_5482.JPG?w=1600&q=80",
+      "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/89a31f3c278641d1beb8c7d5fc985f13/IMG_5480.JPG?w=1600&q=80"
+    ]
+  },
   {
     "id": "32mxptawqtjr",
     "date": "2026-05-30",
