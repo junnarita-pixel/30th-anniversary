@@ -4,21 +4,11 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-09 18:02（microCMS）
+   最終同期: 2026-12-10 00:38（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [],
   events: [
-  {
-    "id": "j8x4evcvo",
-    "date": "2026-12-24",
-    "tag": "イベント",
-    "title": "VOVクリスマス自主企画イベント",
-    "text": "企画中。",
-    "time": "夜",
-    "place": "",
-    "link": "vov_schedule.html#events"
-  },
   {
     "id": "rhwf_4eid",
     "date": "2026-12-26",
