@@ -4,7 +4,7 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-11 00:31（microCMS）
+   最終同期: 2026-12-11 00:44（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [],
@@ -13,7 +13,7 @@ window.VOV_DATA = {
     "id": "j8x4evcvo",
     "date": "2026-12-24",
     "tag": "イベント",
-    "title": "VOV Presents [Christmas Night] キャンドルサービス＆ゴスペルコンサート / 入場無料（任意献金。ぜひお越しください! クリスマスイブを教会で、ゴスペルと共にお祝いしましょう。",
+    "title": "VOV Presents [Christmas Night] キャンドルサービス＆ゴスペルコンサート / 入場無料（任意献金。クリスマスイブを教会で、ゴスペルで!!  みなさまのお越しをお待ちしています。",
     "text": "19:00 キャンドルサービス　19:40-20:40　ゴスペルコンサート　　前後で Tea&Talk (ロビーでお過ごしいただけます。)",
     "image": "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/e0f786316be24bac9f9687352dad3432/VOV%20Christmas%20Night%20%E6%9C%AC%E3%83%81%E3%83%A9%E3%82%B7.png?w=1600&q=80",
     "time": "19:00-",
