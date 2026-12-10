@@ -4,7 +4,7 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-11 02:06（microCMS）
+   最終同期: 2026-12-11 07:25（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [],
@@ -53,11 +53,18 @@ window.VOV_DATA = {
 ],
   changes: [
   {
+    "id": "j8yzp008lf2",
+    "date": "2026-12-17",
+    "target": "自主リハーサル",
+    "kind": "臨時のリハーサル",
+    "text": "定期リハーサルとして、12/24の事前リハーサル（当日リハの代わり）"
+  },
+  {
     "id": "0k5t5bi73y1z",
     "date": "2026-12-24",
     "target": "定期リハーサル",
     "kind": "お休み",
-    "text": "クリスマス自主企画イベントのためお休み"
+    "text": "同会場同時間でクリスマスイベント「Christmas Night」を実施"
   }
 ]
 };
