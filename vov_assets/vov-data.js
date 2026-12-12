@@ -4,7 +4,7 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-12 16:12（microCMS）
+   最終同期: 2026-12-12 16:26（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [
@@ -14,6 +14,7 @@ window.VOV_DATA = {
     "tag": "お知らせ",
     "title": "2027VOV新年会（VOVメンバー限定）",
     "text": "VOVメンバー多数の参加と余興のエントリーをお待ちしています♪※VOVメンバー向イベントです。一般参加はできません。",
+    "image": "https://images.microcms-assets.io/assets/6aa16fe09047494d828a800283489b5b/811aad647f4241fb830312ebb94e92af/Gemini_Generated_Image_37mcx537mcx537mc.jpeg?w=1600&q=80",
     "body": "VOV恒例の新年会を計画しているサポートチームです。今回は余興で盛り上げようと思います。VOVメンバー多数の参加と余興のエントリーをお待ちしています♪※メンバー家族参加も歓迎。詳しくはVoiceLine（メンバー向け新聞）やサークルスクエアでご確認ください。"
   }
 ],
@@ -78,13 +79,6 @@ window.VOV_DATA = {
     "text": "同会場同時間でクリスマスイベント「Christmas Night」を実施"
   },
   {
-    "id": "idk8_bmlu",
-    "date": "2026-12-31",
-    "target": "自主リハーサル",
-    "kind": "お休み",
-    "text": "年末休み。"
-  },
-  {
     "id": "8aeeasb826iq",
     "date": "2026-12-31",
     "target": "自主リハーサル",
@@ -96,6 +90,14 @@ window.VOV_DATA = {
     "date": "2027-01-01",
     "target": "朝リハーサル",
     "kind": "お休み"
+  },
+  {
+    "id": "xa7t26z8lf",
+    "date": "2027-01-07",
+    "target": "自主リハーサル",
+    "kind": "臨時のリハーサル",
+    "place": "在日大韓基督教会 名古屋教会 7F",
+    "text": "Hiroco's MOVIE LOUNGE hirocoさんおすすめ映像をみんなで見よう♪"
   },
   {
     "id": "6w-6m8okt0h",
