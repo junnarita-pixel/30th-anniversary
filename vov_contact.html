@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junnarita-pixel.github.io/30th-anniversary/vov_contact.html">
 <link rel="icon" type="image/svg+xml" href="vov_assets/favicon.svg">
+<link rel="apple-touch-icon" href="vov_assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,6 +33,9 @@ html{scroll-behavior:smooth}
 /* メニューから見出しへ飛んだとき、上に固定したメニューの下に隠れないようにする */
 section[id]{scroll-margin-top:24px}
 .s-eye-t[id],.access-box[id],.mcal[id],.event-banner[id]{scroll-margin-top:130px}
+/* 見出しと中央寄せの文で、最後の1、2文字だけが次の行に落ちないようにする */
+h1,h2,h3,.cta-sec p,.join-hd p,.ph-sub,.fee-desc{text-wrap:balance;word-break:auto-phrase}
+.nb{white-space:nowrap}
 body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9}
 
 .topbar{background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:8px 48px}
@@ -95,7 +99,7 @@ section{padding:80px 48px}
   font-family:'Noto Serif','Noto Serif JP',serif;font-size:22px;font-style:italic;
   font-weight:600;color:var(--gold-l);
 }
-.cat:nth-child(1) .cat-icon{background:var(--gold)}
+.cat:nth-child(1) .cat-icon{background:var(--gold);color:var(--ink)}
 .cat:nth-child(3) .cat-icon{background:var(--ink)}
 .cat-n{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .cat-d{font-size:12px;color:var(--ink-l);line-height:1.7}
@@ -108,7 +112,7 @@ section{padding:80px 48px}
   margin-bottom:48px;
   display:block;
 }
-.eb-t h3{font-family:'Noto Serif','Noto Serif JP',serif;font-size:20px;font-weight:700;color:var(--gold-l);margin-bottom:8px}
+.eb-t h2{font-family:'Noto Serif','Noto Serif JP',serif;font-size:20px;font-weight:700;color:var(--gold-l);margin-bottom:8px}
 .eb-t p{font-size:13.5px;color:rgba(251,249,245,.65);line-height:1.9}
 
 /* フォーム */
@@ -285,7 +289,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
     <!-- イベント出演依頼バナー -->
     <div class="event-banner" id="event">
       <div class="eb-t">
-        <h3>お問い合わせを受け付けています</h3>
+        <h2>お問い合わせを<span class="nb">受け付けています</span></h2>
         <p>下記フォームのカテゴリから、ご希望のお問い合わせ項目を選んでお送りください。</p>
       </div>
     </div>

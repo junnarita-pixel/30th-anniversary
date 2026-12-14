@@ -16,9 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junnarita-pixel.github.io/30th-anniversary/vov_top.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Voices of Vision","alternateName":["VOV","名古屋のゴスペルクワイア VOV"],"url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","inLanguage":"ja"},{"@type":"MusicGroup","name":"Voices of Vision","alternateName":"VOV","genre":"Gospel","foundingDate":"1999","url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","image":"https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg","description":"名古屋のゴスペルクワイア Voices of Vision（VOV）。1999年創設。オーディションなし・楽譜なしで、初心者も歓迎。","location":{"@type":"Place","name":"在日大韓基督教会 名古屋教会 7F","address":{"@type":"PostalAddress","postalCode":"450-0002","addressCountry":"JP","addressRegion":"愛知県","addressLocality":"名古屋市中村区","streetAddress":"名駅2-39-11"}},"sameAs":["https://www.youtube.com/@voicesofvisionofficial442","https://www.facebook.com/Voices.of.Vision/"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Voices of Vision","alternateName":["VOV","名古屋のゴスペルクワイア VOV"],"url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","inLanguage":"ja","@id":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html#website","publisher":{"@id":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html#vov"}},{"@type":"MusicGroup","name":"Voices of Vision","alternateName":"VOV","genre":["Gospel","ゴスペル"],"foundingDate":"1999","url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","image":"https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg","description":"名古屋のゴスペルクワイア Voices of Vision（VOV）。1999年創設。オーディションなし・楽譜なしで、初心者も歓迎。","location":[{"@type":"Place","name":"在日大韓基督教会 名古屋教会 7F","address":{"@type":"PostalAddress","postalCode":"450-0002","addressCountry":"JP","addressRegion":"愛知県","addressLocality":"名古屋市中村区","streetAddress":"名駅2-39-11"}},{"@type":"Place","name":"金山クリスチャンセンター 1F","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"愛知県","addressLocality":"名古屋市中区","streetAddress":"金山2-1-3"}}],"sameAs":["https://www.youtube.com/@voicesofvisionofficial442","https://www.facebook.com/Voices.of.Vision/"],"@id":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html#vov","founder":{"@type":"Person","name":"ラニー・ラッカー","alternateName":"Ronnie Rucker"},"member":[{"@type":"OrganizationRole","roleName":"チーフディレクター・代表","member":{"@type":"Person","name":"兼松 弘子","alternateName":"Hiroco Kanematsu"}},{"@type":"OrganizationRole","roleName":"ディレクター・ピアニスト","member":{"@type":"Person","name":"米田 香","alternateName":"Kaori Yoneda"}},{"@type":"OrganizationRole","roleName":"ピアニスト・ミュージックリーダー","member":{"@type":"Person","name":"江崎 理子","alternateName":"Riko Ezaki"}},{"@type":"OrganizationRole","roleName":"ピアニスト","member":{"@type":"Person","name":"佐藤 美香","alternateName":"Mika Sato"}}],"areaServed":{"@type":"City","name":"名古屋市"},"email":"gospel@vov-jp.com","subjectOf":[{"@type":"WebPage","name":"入会案内","url":"https://junnarita-pixel.github.io/30th-anniversary/vov_join.html"},{"@type":"WebPage","name":"活動・スケジュール","url":"https://junnarita-pixel.github.io/30th-anniversary/vov_schedule.html"}]}]}
 </script>
 <link rel="icon" type="image/svg+xml" href="vov_assets/favicon.svg">
+<link rel="apple-touch-icon" href="vov_assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="vov_assets/top1-01.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +37,9 @@ html{scroll-behavior:smooth}
 /* メニューから見出しへ飛んだとき、上に固定したメニューの下に隠れないようにする */
 section[id]{scroll-margin-top:24px}
 .s-eye-t[id],.access-box[id],.mcal[id],.event-banner[id]{scroll-margin-top:130px}
+/* 見出しと中央寄せの文で、最後の1、2文字だけが次の行に落ちないようにする */
+h1,h2,h3,.cta-sec p,.join-hd p,.ph-sub,.fee-desc{text-wrap:balance;word-break:auto-phrase}
+.nb{white-space:nowrap}
 body{
   background:var(--bg);color:var(--ink);
   font-family:'Noto Sans JP',sans-serif;font-weight:400;
@@ -783,7 +787,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
           <div class="s-eye-bar"></div>
           <span class="s-eye-t">Gallery</span>
         </div>
-        <h2>活動の<em>記録</em>とコンサート</h2>
+        <h2>活動の<em>記録</em>と<span class="nb">コンサート</span></h2>
       </div>
       <a href="vov_gallery.html" class="btn-line">すべて見る →</a>
     </div>
@@ -889,7 +893,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
         <div class="s-eye-bar"></div>
       </div>
       <h2>一緒に<em>歌いませんか？</em></h2>
-      <p class="s-body" style="max-width:520px;margin:0 auto">オーディションも楽譜も必要ありません。<br>まずは一度、リハーサルを見に来てください。<br>見学は無料、何回でも納得がいくまで来てください。</p>
+      <p class="s-body" style="max-width:520px;margin:0 auto">オーディションも楽譜も必要ありません。<br>まずは一度、リハーサルを見に来てください。<br>見学は無料、何回でも納得がいくまで<span class="nb">来てください。</span></p>
       <div class="join-cta"><a href="vov_join.html" class="btn-fill">入会案内</a></div>
     </div>
   </div>

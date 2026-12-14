@@ -15,6 +15,9 @@
   - --public を付けないときは、検索に出ない設定（noindex と robots.txt の Disallow）のまま
 """
 import json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+import vov_ai
 
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = "https://junnarita-pixel.github.io/30th-anniversary/"
@@ -23,6 +26,17 @@ LIVE_DATA = OLD + "vov_assets/vov-data.js"
 PAGES = ["vov_top.html", "vov_about.html", "vov_schedule.html", "vov_news.html", "vov_posts.html",
          "vov_history.html", "vov_gallery.html", "vov_join.html", "vov_contact.html"]
 DOCS = ["vov_docs.html", "vov_sitemap.html", "vov_update.html"]   # VOV 向けの資料。公開用には入れず、確認用サイトにだけ置く
+
+# ないアドレスを開いたときの画面。どの深さのアドレスでも出るので、リンクはすべて / から書く
+NOT_FOUND = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ページが見つかりません | Voices of Vision</title><meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/vov_assets/favicon.svg">
+<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;padding:40px 24px;background:#1C1410;color:#FBF9F5;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;text-align:center;line-height:1.9}
+b{display:block;color:#D4B061;font:700 26px 'Noto Serif',Georgia,serif;margin-bottom:26px}h1{font:700 22px/1.6 'Noto Serif JP','Hiragino Mincho ProN',serif;margin-bottom:30px}
+a{display:inline-block;margin:6px;padding:13px 26px;color:#FBF9F5;text-decoration:none;font-weight:700;font-size:14px;border:1px solid #B8923A}a:first-of-type{background:#6D2B3D}</style></head>
+<body><main><b>Voices of Vision</b><h1>ページが見つかりません</h1><a href="/">トップ</a><a href="/vov_schedule.html">活動・スケジュール</a><a href="/vov_news.html">お知らせ</a><a href="/vov_contact.html">お問い合わせ</a></main></body></html>
+"""
 
 def main():
     if len(sys.argv) < 2:
@@ -67,14 +81,17 @@ def main():
     sm = open(os.path.join(SRC, "vov_sitemap.xml"), encoding="utf-8").read().replace(OLD, NEW)
     sm = sm.replace(f"<loc>{NEW}vov_top.html</loc>", f"<loc>{NEW}</loc>")
     open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-    open(os.path.join(out, "robots.txt"), "w").write(
-        "User-agent: *\nAllow: /\nSitemap: https://vov.jp/sitemap.xml\n" if public else "User-agent: *\nDisallow: /\n")
+    open(os.path.join(out, "robots.txt"), "w", encoding="utf-8").write(
+        vov_ai.ROBOTS if public else "User-agent: *\nDisallow: /\n")
     cn = os.path.join(out, "CNAME")
     if "--no-cname" in sys.argv:
         if os.path.exists(cn): os.remove(cn)
     else: open(cn, "w").write("vov.jp\n")
     open(os.path.join(out, ".vov-build"), "w").write("scripts/build_vov_site.py で作ったフォルダの目印\n")
     open(os.path.join(out, ".nojekyll"), "w").write("")
+    shutil.copy(os.path.join(SRC, "vov_assets", "favicon.ico"), os.path.join(out, "favicon.ico"))
+    open(os.path.join(out, "404.html"), "w", encoding="utf-8").write(NOT_FOUND)
+    vov_ai.run(out, vov_ai.load(os.path.join(SRC, "vov_assets", "vov-data.js")))      # AI と検索のための情報（llms.txt など）
     left = [p for p in os.listdir(out) if p.endswith(".html") and OLD in open(os.path.join(out, p), encoding="utf-8").read().replace(LIVE_DATA, "")]
     print("書き出し:", out, "／ 検索:", "公開" if public else "出ない設定のまま", "／ 古いアドレスが残ったページ:", left or "なし")
 

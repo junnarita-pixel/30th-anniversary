@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junnarita-pixel.github.io/30th-anniversary/vov_posts.html">
 <link rel="icon" type="image/svg+xml" href="vov_assets/favicon.svg">
+<link rel="apple-touch-icon" href="vov_assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,6 +33,9 @@ html{scroll-behavior:smooth}
 /* メニューから見出しへ飛んだとき、上に固定したメニューの下に隠れないようにする */
 section[id]{scroll-margin-top:24px}
 .s-eye-t[id],.access-box[id],.mcal[id],.event-banner[id]{scroll-margin-top:130px}
+/* 見出しと中央寄せの文で、最後の1、2文字だけが次の行に落ちないようにする */
+h1,h2,h3,.cta-sec p,.join-hd p,.ph-sub,.fee-desc{text-wrap:balance;word-break:auto-phrase}
+.nb{white-space:nowrap}
 body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9}
 .topbar{background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:8px 48px}
 .topbar-t{font-size:11.5px;color:rgba(251,249,245,.55);letter-spacing:.08em}
@@ -221,7 +225,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
 
 <div class="cta-sec">
   <h2>一緒に<em>歌いませんか？</em></h2>
-  <p>オーディションも楽譜も必要ありません。まずは一度、リハーサルを見に来てください。<br>見学は無料、何回でも納得がいくまで来てください。</p>
+  <p>オーディションも楽譜も必要ありません。まずは一度、リハーサルを見に来てください。<br>見学は無料、何回でも納得がいくまで<span class="nb">来てください。</span></p>
   <a href="vov_contact.html" class="btn-fill">体験を申し込む</a>
 </div>
 <footer>
@@ -300,7 +304,8 @@ document.querySelectorAll('a').forEach(a=>{a.addEventListener('click',e=>{
   const dot = s => String(s || '').replace(/-/g, '.');
   const g = document.getElementById('posts-g'), more = document.getElementById('posts-more');
   const list = document.getElementById('posts-list'), head = document.getElementById('posts-head'), art = document.getElementById('post-article');
-  let shown = 0;
+  let shown = 0; const listTitle = document.title;
+  g.innerHTML = '';   // 検索エンジンと AI のために先に入れてある一覧（書き出しのときに入る）を、ここで並べ直す
   function card(it){
     return '<a class="post" href="vov_posts.html#' + encodeURIComponent(it.id) + '">'
       + '<div class="post-img">' + (it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' : '') + '</div>'
@@ -330,7 +335,7 @@ document.querySelectorAll('a').forEach(a=>{a.addEventListener('click',e=>{
     const id = decodeURIComponent(location.hash.slice(1));
     if (id && article(id)) { list.hidden = head.hidden = true; art.hidden = false; window.scrollTo(0, 0); }
     else {
-      art.hidden = true; list.hidden = head.hidden = false; document.title = '活動レポート | Voices of Vision';
+      art.hidden = true; list.hidden = head.hidden = false; document.title = listTitle;
       if (!shown) { if (items.length) showMore(); else g.outerHTML = '<p class="s-body">活動レポートは準備中です。</p>'; }
     }
   }

@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junnarita-pixel.github.io/30th-anniversary/vov_schedule.html">
 <link rel="icon" type="image/svg+xml" href="vov_assets/favicon.svg">
+<link rel="apple-touch-icon" href="vov_assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,6 +33,9 @@ html{scroll-behavior:smooth}
 /* メニューから見出しへ飛んだとき、上に固定したメニューの下に隠れないようにする */
 section[id]{scroll-margin-top:24px}
 .s-eye-t[id],.access-box[id],.mcal[id],.event-banner[id]{scroll-margin-top:130px}
+/* 見出しと中央寄せの文で、最後の1、2文字だけが次の行に落ちないようにする */
+h1,h2,h3,.cta-sec p,.join-hd p,.ph-sub,.fee-desc{text-wrap:balance;word-break:auto-phrase}
+.nb{white-space:nowrap}
 body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9}
 .topbar{background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:8px 48px}
 .topbar-t{font-size:11.5px;color:rgba(251,249,245,.55);letter-spacing:.08em}
@@ -123,11 +127,12 @@ footer{background:var(--ink);padding:52px 48px 26px;border-top:1px solid rgba(21
 .evt-more{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--burg)}
 .evt:hover{border-left-color:var(--gold);transform:translateX(4px)}
 .ev-mo{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase;text-align:center}
-.ev-d{font-family:'Noto Serif','Noto Serif JP',serif;font-size:34px;font-weight:700;color:var(--ink);line-height:1;text-align:center}
+.ev-d{font-family:'Noto Serif','Noto Serif JP',serif;font-size:26px;font-weight:700;color:var(--ink);line-height:1;text-align:center}
 .ev-dow{font-size:11px;color:var(--ink-l);text-align:center}
 .ev-info h3{font-size:16.5px;font-weight:700;margin-bottom:5px}
 .ev-info p{font-size:13px;color:var(--ink-l)}
 .ev-tag{font-size:10px;font-weight:700;letter-spacing:.14em;padding:5px 14px;text-transform:uppercase}
+@media(max-width:620px){.evt{grid-template-columns:58px minmax(0,1fr);gap:12px 16px;padding:22px 18px;align-items:start}.evt .ev-tag{grid-column:2;grid-row:1;justify-self:start}.evt .ev-info{grid-column:2;grid-row:2}.evt>div:first-child{grid-row:1 / span 2}.evt .ev-d{font-size:22px;line-height:1.25}}
 .tg-c{background:var(--burg);color:var(--white)}
 .tg-e{background:var(--gold);color:var(--ink)}
 /* 月ごとのスケジュール表 */
@@ -174,6 +179,7 @@ a.mcal-ttl{color:var(--burg);text-decoration:underline;text-underline-offset:4px
 .mcal-tb tr.is-off td{color:var(--ink-l)}
 .mcal-chg{display:block;margin-top:4px;font-size:12.5px;color:#9B2C2C;font-weight:700}
 .mcal-sub{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-l)}
+.mcal-tm{word-break:keep-all;line-break:strict}
 .mcal-empty{padding:40px 26px;text-align:center;color:var(--ink-l);font-size:14px}
 .mcal-note{font-size:12.5px;color:var(--ink-l);line-height:1.9;padding:16px 26px;background:var(--paper);border-top:1px solid var(--bg3)}
 .mcal-place-sm{display:none}   /* スマホでは会場の列を隠すので、内容の欄に会場を出す */
@@ -190,7 +196,7 @@ a.mcal-ttl{color:var(--burg);text-decoration:underline;text-underline-offset:4px
 .cyc:nth-child(4){border-top-color:var(--burg)}
 .cyc-s{font-family:'Noto Serif','Noto Serif JP',serif;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px}
 .cyc-d{font-size:13px;color:var(--ink-m);line-height:1.85}
-@media(max-width:860px){.cycle-g{grid-template-columns:1fr 1fr}.fee-highlight{grid-template-columns:1fr;text-align:center}.reh-card{grid-template-columns:1fr;text-align:center}}
+@media(max-width:860px){.cycle-g{grid-template-columns:1fr 1fr}.fee-highlight{grid-template-columns:1fr;text-align:center}.reh-card{grid-template-columns:1fr;text-align:center}.reh-body{text-align:left}}
 
 footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--gold)}
 .ft-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;max-width:1100px;margin:0 auto 40px}
@@ -283,7 +289,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
 </nav>
 <div class="phero" style="background-image:url(vov_assets/gb-night-reh.jpg)">
   <p class="phero-eye">Schedule</p>
-  <h1>活動・スケジュール</h1>
+  <h1>活動・<span class="nb">スケジュール</span></h1>
   <p>リハーサル・イベント</p>
 </div>
 
@@ -318,7 +324,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
         <div class="fee-price-n">¥4,000<span class="fee-per">/月</span></div>
         <div class="fee-price-t">一般会員</div>
       </div>
-      <p class="fee-desc">VOVの活動は、メンバーの会費で運用されています。一般会員は月額4,000円で、夜リハ・朝リハのどのリハーサルにも参加できます。<br><strong>学生料金など、各種割引料金あります。</strong></p>
+      <p class="fee-desc">VOVの活動は、メンバーの会費で運用されています。一般会員は月額4,000円で、夜リハ・朝リハのどのリハーサルにも参加できます。<br><strong>学生料金など、各種割引料金<span class="nb">あります。</span></strong></p>
     </div>
     <div class="access-box" id="access">
       <div class="access-info">
@@ -378,7 +384,7 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
 
 <div class="cta-sec">
   <h2>一緒に<em>歌いませんか？</em></h2>
-  <p>オーディションも楽譜も必要ありません。まずは一度、リハーサルを見に来てください。<br>見学は無料、何回でも納得がいくまで来てください。</p>
+  <p>オーディションも楽譜も必要ありません。まずは一度、リハーサルを見に来てください。<br>見学は無料、何回でも納得がいくまで<span class="nb">来てください。</span></p>
   <a href="vov_contact.html" class="btn-fill">体験を申し込む</a>
 </div>
 <footer>
@@ -463,7 +469,7 @@ const SWAP_TEXT = /(自主|定期)(リハーサル|リハ)?\s*(→|⇒|➡|か�
     const d = new Date(e.date + 'T00:00:00');
     const meta = [e.time, e.place, e.note].filter(Boolean).join('　');
     return '<a class="evt" href="' + esc(e.href) + '">'
-      + '<div><div class="ev-d" style="font-size:26px">' + (d.getMonth()+1) + '/' + d.getDate() + '</div><div class="ev-dow">' + DOW[d.getDay()] + '</div></div>'
+      + '<div><div class="ev-d">' + (d.getMonth()+1) + '/' + d.getDate() + '</div><div class="ev-dow">' + DOW[d.getDay()] + '</div></div>'
       + '<div class="ev-info"><h3>' + esc(e.title) + '</h3>' + (meta ? '<p>' + esc(meta) + '</p>' : '') + '<span class="evt-more">くわしく見る →</span></div>'
       + '<span class="ev-tag tg-e">' + esc(e.tag) + '</span></a>';
   }).join('');
@@ -551,7 +557,7 @@ function mcalRender(){
         (r.chg ? '<span class="mcal-chg">' + esc(r.chg) + '</span>' : '') +
         (r.note && !r.off ? '<span class="mcal-sub">' + esc(r.note) + '</span>' : '') +
       '</td>' +
-      '<td>' + esc(r.time || '—') + '</td>' +
+      '<td class="mcal-tm">' + esc(r.time || '—').replace(/\s*[〜～\-－–]\s*(?=\d)/, '〜<wbr>') + '</td>' +
       '<td>' + esc(r.place || '—') + '</td>' +
       '</tr>'
     ).join('') +
