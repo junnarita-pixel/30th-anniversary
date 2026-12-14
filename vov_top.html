@@ -33,6 +33,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+/* メニューから見出しへ飛んだとき、上に固定したメニューの下に隠れないようにする */
+section[id]{scroll-margin-top:24px}
+.s-eye-t[id],.access-box[id],.mcal[id],.event-banner[id]{scroll-margin-top:130px}
 body{
   background:var(--bg);color:var(--ink);
   font-family:'Noto Sans JP',sans-serif;font-weight:400;

@@ -14,7 +14,7 @@
   - CNAME（vov.jp）を置く。DNS をつなぐ前に仮のアドレスで見るときは --no-cname
   - --public を付けないときは、検索に出ない設定（noindex と robots.txt の Disallow）のまま
 """
-import os, re, shutil, sys
+import json, os, re, shutil, sys
 
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = "https://junnarita-pixel.github.io/30th-anniversary/"
@@ -41,6 +41,12 @@ def main():
                           '<script src="vov_assets/vov-data.js"></script>\n<script src="' + LIVE_DATA + '"></script>')
         if public:
             s = re.sub(r'\s*<meta name="robots" content="noindex[^"]*">', "", s)
+        if p != "vov_top.html":      # 検索エンジンに伝える、ページの位置（パンくず）。名前は題の「 | 」の前を使う
+            name = re.search(r"<title>(.*?)</title>", s, re.S)[1].split("|")[0].strip()
+            crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Voices of Vision", "item": NEW},
+                {"@type": "ListItem", "position": 2, "name": name, "item": NEW + p}]}
+            s = s.replace("</head>", '<script type="application/ld+json">' + json.dumps(crumb, ensure_ascii=False) + "</script>\n</head>", 1)
         open(os.path.join(out, p), "w", encoding="utf-8").write(s)
     # TOP は index.html に。vov_top.html（これまでのリンク）は index へ移す
     os.replace(os.path.join(out, "vov_top.html"), os.path.join(out, "index.html"))
