@@ -5,7 +5,7 @@
   python3 scripts/build_vov_site.py 出力先のフォルダ [--public] [--no-cname]
 
 やること
-  - VOV のページ・写真・データ・同期の仕組みだけを写す（ほかの案件のファイルは写さない）
+  - VOV の公開する9ページと、写真・データだけを写す（ほかの案件のファイルと、VOV 向けの確認資料3ページは入れない）
   - TOP を index.html に置く（https://vov.jp/ で TOP が開くように）。vov_top.html は index へ移るだけのページにする
   - お知らせ・活動レポートなどのデータは、いま動いている同期（30th-anniversary 側）の vov-data.js を読む。
     読めないときは、書き出したときの控え（vov_assets/vov-data.js）で表示する。
@@ -22,7 +22,7 @@ NEW = "https://vov.jp/"
 LIVE_DATA = OLD + "vov_assets/vov-data.js"
 PAGES = ["vov_top.html", "vov_about.html", "vov_schedule.html", "vov_news.html", "vov_posts.html",
          "vov_history.html", "vov_gallery.html", "vov_join.html", "vov_contact.html"]
-DOCS = ["vov_docs.html", "vov_sitemap.html", "vov_update.html"]   # VOV 向けの資料。公開後も検索には出さない
+DOCS = ["vov_docs.html", "vov_sitemap.html", "vov_update.html"]   # VOV 向けの資料。公開用には入れず、確認用サイトにだけ置く
 
 def main():
     if len(sys.argv) < 2:
@@ -31,13 +31,15 @@ def main():
     if os.path.exists(out) and os.listdir(out) and not os.path.exists(os.path.join(out, ".vov-build")):
         sys.exit(f"{out} は空でなく、前にこのスクリプトで作ったフォルダでもないので止めます")
     os.makedirs(out, exist_ok=True)
-    for p in PAGES + DOCS:
+    for p in DOCS:
+        if os.path.exists(os.path.join(out, p)): os.remove(os.path.join(out, p))
+    for p in PAGES:
         s = open(os.path.join(SRC, p), encoding="utf-8").read().replace(OLD + "vov_top.html", NEW).replace(OLD, NEW)
         s = s.replace('href="vov_top.html', 'href="./')
-        if not own and p not in DOCS:
+        if not own:
             s = s.replace('<script src="vov_assets/vov-data.js"></script>',
                           '<script src="vov_assets/vov-data.js"></script>\n<script src="' + LIVE_DATA + '"></script>')
-        if public and p not in DOCS:
+        if public:
             s = re.sub(r'\s*<meta name="robots" content="noindex[^"]*">', "", s)
         open(os.path.join(out, p), "w", encoding="utf-8").write(s)
     # TOP は index.html に。vov_top.html（これまでのリンク）は index へ移す
@@ -47,7 +49,8 @@ def main():
         f'<meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="{NEW}">'
         '<script>location.replace("./" + location.hash)</script></head><body><a href="./">Voices of Vision</a></body></html>\n')
     shutil.copytree(os.path.join(SRC, "vov_assets"), os.path.join(out, "vov_assets"), dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(".DS_Store"))
+                    ignore=shutil.ignore_patterns(".DS_Store", "sitemap"))
+    shutil.rmtree(os.path.join(out, "vov_assets", "sitemap"), ignore_errors=True)   # 確認資料用の画像
     if not own:      # 同期の仕組みは 30th-anniversary 側で動かすので、こちらには入れない
         for d in (".github", "scripts"): shutil.rmtree(os.path.join(out, d), ignore_errors=True)
     if own: os.makedirs(os.path.join(out, "scripts"), exist_ok=True)
