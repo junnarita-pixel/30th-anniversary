@@ -7,7 +7,9 @@
      さらに拡大でき、拡大中はドラッグで動かせる
    ・閉じる：×ボタン、写真の外側を押す、Esc キー
    ・対象外：TOP の背景写真、リンクの中の写真（押すと別ページへ移動するもの）
-     ただし Information のチラシ（.info-ph の写真）は拡大の対象にする
+     Information のチラシも、押すと記事ページ（チラシ全体と本文）へ移る
+   ・TOP の「VOVが大切にしていること」の写真（自動で切り替わる）は1枚だけで開き、
+     ほかの写真の「前へ／次へ」には入れない
    ・iPhone の Safari は、押せる見た目（cursor:pointer）か要素自身の click
      がないとタップを click として扱わないため、写真ごとに click を付ける
    ===================================================================== */
@@ -17,8 +19,7 @@
 
   function eligible(img) {
     if (!img || img.tagName !== 'IMG' || img.matches(SKIP)) return false;
-    if (img.closest('.info-ph')) return true;          // Information のチラシは拡大する
-    if (img.closest('a')) return false;                 // それ以外のリンク内の写真は移動を優先
+    if (img.closest('a')) return false;                 // リンク内の写真は移動を優先
     return true;
   }
   function all() { return Array.prototype.filter.call(document.images, eligible); }
@@ -158,7 +159,9 @@
     cnt.textContent = many ? (idx + 1) + ' / ' + list.length : '';
   }
   function open(img) {
-    list = all(); idx = Math.max(0, list.indexOf(img)); opener = img;
+    var solo = 'img[data-rot="about"]';
+    list = img.matches(solo) ? [img] : all().filter(function (x) { return !x.matches(solo); });
+    idx = Math.max(0, list.indexOf(img)); opener = img;
     show(idx);
     box.hidden = false;
     overflowWas = document.documentElement.style.overflow;

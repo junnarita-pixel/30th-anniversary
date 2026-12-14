@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>お知らせ | Voices of Vision</title>
-<meta name="description" content="VOV（Voices of Vision）からのお知らせ。イベントの告知、リハーサルの変更、メンバー募集など。">
+<title>お知らせ・イベント | 名古屋のゴスペルクワイア Voices of Vision</title>
+<meta name="description" content="名古屋のゴスペルクワイア Voices of Vision（VOV）からのお知らせと、ゴスペルコンサートなどイベントのご案内。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6D2B3D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voices of Vision">
-<meta property="og:title" content="お知らせ | Voices of Vision">
-<meta property="og:description" content="VOV（Voices of Vision）からのお知らせ。イベントの告知、リハーサルの変更、メンバー募集など。">
+<meta property="og:title" content="お知らせ・イベント | 名古屋のゴスペルクワイア Voices of Vision">
+<meta property="og:description" content="名古屋のゴスペルクワイア Voices of Vision（VOV）からのお知らせと、ゴスペルコンサートなどイベントのご案内。">
 <meta property="og:url" content="https://junnarita-pixel.github.io/30th-anniversary/vov_news.html">
 <meta property="og:image" content="https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -139,29 +139,52 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
 
 /* お知らせ：一覧のカード（TOP の Information と同じ形） */
 .news-list{display:grid;gap:16px;margin-top:40px}
-.info-card{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--white);box-shadow:0 4px 20px rgba(28,20,16,.07);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.info-card{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--white);box-shadow:0 4px 20px rgba(28,20,16,.07);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .25s,transform .25s}
 a.info-card:hover{box-shadow:0 10px 32px rgba(28,20,16,.13);transform:translateY(-2px)}
 .info-ph{position:relative;min-height:168px;background:var(--burg);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.info-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* チラシは切らずに全体を見せる（A4 縦でも横長でも、幅に合わせて高さが決まる） */
+.info-ph.has-img{min-height:0;background:none;padding:16px 0 16px 16px}
+.info-ph.has-img img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;box-shadow:0 2px 12px rgba(28,20,16,.18)}
 .info-ph .d{font-family:'Noto Serif','Noto Serif JP',serif;font-size:42px;font-weight:700;line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
 .info-ph .w{font-size:12px;letter-spacing:.24em;margin-top:10px;color:var(--gold-l);font-weight:700}
 .info-body{padding:24px 30px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .info-meta{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
 .info-date{font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
-.info-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 10px;background:var(--burg);color:var(--white)}
+.info-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 10px;background:var(--ink);color:var(--gold-l)}
+.info-tag.notice{background:var(--burg);color:var(--white)}
 .info-title{font-family:'Noto Serif','Noto Serif JP',serif;font-size:18px;font-weight:700;color:var(--ink);line-height:1.6}
+.info-when{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.8;margin-top:8px}
 .info-text{font-size:13.5px;color:var(--ink-m);line-height:1.9;margin-top:6px}
+.info-more{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--burg);letter-spacing:.04em}
+a.info-card:hover .info-more{text-decoration:underline;text-underline-offset:4px}
 .info-empty{font-size:14px;color:var(--ink-l);margin-top:24px}
-@media(max-width:640px){.info-card{grid-template-columns:1fr}.info-ph{min-height:112px}.info-ph.has-img{aspect-ratio:16/9;min-height:0}.info-body{padding:20px 22px}}
-/* お知らせ：記事 */
+@media(max-width:640px){
+  .info-card{grid-template-columns:1fr}
+  .info-ph{min-height:112px}
+  .info-ph.has-img{min-height:0;padding:22px 22px 0}
+  .info-ph.has-img img{width:auto;max-width:min(100%,270px);max-height:none}
+  .info-body{padding:20px 22px 24px}
+}
+/* お知らせ：記事。PC ではチラシ全体と本文を左右に並べ、スマホでは上下に並べる */
 .art{max-width:760px;margin:0 auto}
+.art.has-img{max-width:1040px}
+.art h1{font-family:'Noto Serif','Noto Serif JP',serif;font-size:clamp(22px,2.5vw,30px);font-weight:700;line-height:1.55;color:var(--ink);margin-bottom:22px}
 .art .info-meta{margin-bottom:14px}
-.art h1{font-family:'Noto Serif','Noto Serif JP',serif;font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:26px}
 .art-img{margin:0 0 30px;background:var(--white);padding:10px;box-shadow:0 4px 20px rgba(28,20,16,.07)}
 .art-img img{display:block;width:100%;height:auto}
-.art-body{font-size:15.5px;line-height:2.1;color:var(--ink-m)}
+.art-facts{margin:0 0 24px;border-top:1px solid var(--bg3)}
+.art-facts div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--bg3);font-size:15px;line-height:1.8}
+.art-facts dt{font-weight:700;color:var(--burg)}
+.art-facts dd{margin:0;color:var(--ink)}
+.art-lead{font-size:15.5px;font-weight:700;line-height:2;color:var(--ink);margin-bottom:1.2em}
+.art-body{font-size:15.5px;line-height:2.1;color:var(--ink-m);overflow-wrap:anywhere}
 .art-body p{margin-bottom:1.4em}
+.art-body a{color:var(--burg)}
 .art-link{margin:8px 0 30px}
+@media(min-width:861px){
+  .art.has-img:not(.is-wide) .art-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+  .art.has-img:not(.is-wide) .art-img{margin:0}
+}
 .art-back{margin-top:40px;padding-top:24px;border-top:1px solid var(--bg3)}
 
 /* ===== MOBILE MENU ===== */
@@ -213,10 +236,10 @@ a.info-card:hover{box-shadow:0 10px 32px rgba(28,20,16,.13);transform:translateY
 
 <section style="background:var(--bg)">
   <div class="inner">
-    <!-- 一覧と記事は vov_assets/vov-data.js の info から描く。記事は vov_news.html#（id） -->
+    <!-- 一覧と記事は vov_assets/vov-data.js の info と events から描く（info.js）。記事は vov_news.html#（id） -->
     <div id="news-list">
       <div class="s-eye"><div class="s-eye-bar"></div><span class="s-eye-t">Information</span></div>
-      <h2>お知らせ<em>一覧</em></h2>
+      <h2>お知らせ・イベント<em>一覧</em></h2>
       <div class="news-list" id="news-items"></div>
     </div>
     <article id="news-article" class="art" hidden></article>
@@ -295,50 +318,48 @@ document.querySelectorAll('a').forEach(a=>{a.addEventListener('click',e=>{
 </script>
 
 <script src="vov_assets/vov-data.js"></script>
+<script src="vov_assets/info.js"></script>
 <script>
-/* ===== お知らせ：一覧と記事（vov_assets/vov-data.js の info から）===== */
+/* ===== お知らせ・イベント：一覧と記事（info.js）===== */
 (function(){
-  const D = window.VOV_DATA || {};
-  const W = ['日','月','火','水','木','金','土'];
-  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const day = s => new Date(s + 'T00:00:00');
-  const ymd = d => d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0') + '（' + W[d.getDay()] + '）';
-  const items = (D.info || []).slice().sort((a,b) => a.date < b.date ? 1 : -1);
+  const I = window.VOV_INFO, esc = I.esc;
   const list = document.getElementById('news-list'), box = document.getElementById('news-items'), art = document.getElementById('news-article');
-  const hrefOf = it => it.link || ('vov_news.html#' + encodeURIComponent(it.id || ''));
-  function meta(it){
-    const d = day(it.date);
-    return '<div class="info-meta"><span class="info-tag">' + esc(it.tag || 'お知らせ') + '</span><span class="info-date">' + ymd(d) + '</span></div>';
-  }
+  const cut = s => String(s || '').replace(/\s+/g, '');
   function renderList(){
-    box.innerHTML = !items.length ? '<p class="info-empty">現在お知らせはありません。</p>' : items.map(it => {
-      const d = day(it.date);
-      const ph = it.image
-        ? '<div class="info-ph has-img"><img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async"></div>'
-        : '<div class="info-ph" aria-hidden="true"><span class="d">' + (d.getMonth()+1) + '/' + d.getDate() + '</span><span class="w">' + W[d.getDay()] + '</span></div>';
-      const body = '<div class="info-body">' + meta(it) + '<h3 class="info-title">' + esc(it.title) + '</h3>' + (it.text ? '<p class="info-text">' + esc(it.text) + '</p>' : '') + '</div>';
-      return '<a class="info-card" href="' + esc(hrefOf(it)) + '">' + ph + body + '</a>';
-    }).join('');
+    box.innerHTML = I.list.length ? I.list.map(I.card).join('') : '<p class="info-empty">現在お知らせはありません。</p>';
   }
   function renderArticle(id){
-    const it = items.find(x => x.id === id);
+    const it = I.all.find(x => x.id === id);
     if (!it) return false;
-    const paras = String(it.body || it.text || '').split(/\n\s*\n/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
-    art.innerHTML = meta(it) + '<h1>' + esc(it.title) + '</h1>'
+    const facts = [['日にち', it.kind === 'event' || it.time || it.place ? I.ymd(it.date) : ''], ['時間', it.time], ['会場', it.place]].filter(f => f[1]);
+    const lead = it.text && it.body && !cut(it.body).startsWith(cut(it.text)) ? '<p class="art-lead">' + esc(it.text).replace(/\n/g, '<br>') + '</p>' : '';
+    // 前の仕組みが自動で入れていた行き先（活動スケジュール）は、記事ページができたので出さない
+    const link = it.link && it.link !== 'vov_schedule.html#events' ? it.link : '';
+    art.className = 'art' + (it.image ? ' has-img' : '');
+    art.innerHTML = '<div class="art-cols">'
       + (it.image ? '<figure class="art-img"><img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" decoding="async"></figure>' : '')
-      + '<div class="art-body">' + paras + '</div>'
-      + (it.link ? '<p class="art-link"><a href="' + esc(it.link) + '" class="btn-line">くわしくはこちら →</a></p>' : '')
-      + '<p class="art-back"><a href="vov_news.html" class="btn-line">← お知らせ一覧へ</a></p>';
+      + '<div class="art-main">' + I.meta(it) + '<h1>' + esc(it.title) + '</h1>'
+      + (facts.length ? '<dl class="art-facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('') + '</dl>' : '')
+      + lead + '<div class="art-body">' + I.paras(it.body || it.text) + '</div>'
+      + (link ? '<p class="art-link"><a href="' + esc(link) + '" class="btn-line"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>くわしくはこちら →</a></p>' : '')
+      + '</div></div>'
+      + '<p class="art-back"><a href="vov_news.html" class="btn-line">← お知らせ・イベント一覧へ</a></p>';
+    const im = art.querySelector('.art-img img');           // 横長の写真は、左右に並べず上に大きく出す
+    if (im) { const f = () => art.classList.toggle('is-wide', im.naturalWidth > im.naturalHeight); im.complete && im.naturalWidth ? f() : im.addEventListener('load', f); }
     document.title = it.title + ' | お知らせ | Voices of Vision';
     return true;
   }
-  function route(){
+  const listTitle = document.title;
+  function route(first){
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id && renderArticle(id)) { list.hidden = true; art.hidden = false; window.scrollTo(0, 0); }
-    else { renderList(); art.hidden = true; list.hidden = false; document.title = 'お知らせ | Voices of Vision'; }
+    if (id && renderArticle(id)) { list.hidden = true; art.hidden = false; }
+    else { renderList(); art.hidden = true; list.hidden = false; document.title = listTitle; }
+    // 記事を開いたときは、見出しの写真を飛ばして記事の頭を見せる
+    if (!art.hidden) requestAnimationFrame(() => { const nav = document.querySelector('nav'); window.scrollTo(0, art.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 28); });
+    else if (first !== true) window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
-  route();
+  route(true);
 })();
 </script>
 <script src="vov_assets/lightbox.js" defer></script>

@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voices of Vision | 名古屋ゴスペルクワイア</title>
-<meta name="description" content="名古屋のゴスペルクワイア Voices of Vision（VOV）公式サイト。1999年創設、オーディションなし・楽譜なし。リハーサルは木曜夜と金曜朝。見学は無料で、事前連絡なしで来られます。">
+<title>名古屋のゴスペルクワイア Voices of Vision（VOV）</title>
+<meta name="description" content="名古屋のゴスペルクワイア Voices of Vision（VOV）公式サイト。1999年創設。オーディションなし・楽譜なしで、初心者も歓迎です。リハーサルは木曜の夜（名古屋駅から徒歩約10分）と金曜の朝（金山）。見学は無料で、事前連絡なしで来られます。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6D2B3D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voices of Vision">
-<meta property="og:title" content="Voices of Vision | 名古屋ゴスペルクワイア">
-<meta property="og:description" content="名古屋のゴスペルクワイア Voices of Vision（VOV）公式サイト。1999年創設、オーディションなし・楽譜なし。リハーサルは木曜夜と金曜朝。見学は無料で、事前連絡なしで来られます。">
+<meta property="og:title" content="名古屋のゴスペルクワイア Voices of Vision（VOV）">
+<meta property="og:description" content="名古屋のゴスペルクワイア Voices of Vision（VOV）公式サイト。1999年創設。オーディションなし・楽譜なしで、初心者も歓迎です。リハーサルは木曜の夜（名古屋駅から徒歩約10分）と金曜の朝（金山）。見学は無料で、事前連絡なしで来られます。">
 <meta property="og:url" content="https://junnarita-pixel.github.io/30th-anniversary/vov_top.html">
 <meta property="og:image" content="https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://junnarita-pixel.github.io/30th-anniversary/vov_top.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","name":"Voices of Vision","alternateName":"VOV","genre":"Gospel","foundingDate":"1999","url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","image":"https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg","description":"名古屋のゴスペルクワイア Voices of Vision（VOV）。1999年創設。オーディションなし・楽譜なしで、初心者も歓迎。","location":{"@type":"Place","name":"在日大韓基督教会 名古屋教会 7F","address":{"@type":"PostalAddress","postalCode":"450-0002","addressCountry":"JP","addressRegion":"愛知県","addressLocality":"名古屋市中村区","streetAddress":"名駅2-39-11"}}}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Voices of Vision","alternateName":["VOV","名古屋のゴスペルクワイア VOV"],"url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","inLanguage":"ja"},{"@type":"MusicGroup","name":"Voices of Vision","alternateName":"VOV","genre":"Gospel","foundingDate":"1999","url":"https://junnarita-pixel.github.io/30th-anniversary/vov_top.html","image":"https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg","description":"名古屋のゴスペルクワイア Voices of Vision（VOV）。1999年創設。オーディションなし・楽譜なしで、初心者も歓迎。","location":{"@type":"Place","name":"在日大韓基督教会 名古屋教会 7F","address":{"@type":"PostalAddress","postalCode":"450-0002","addressCountry":"JP","addressRegion":"愛知県","addressLocality":"名古屋市中村区","streetAddress":"名駅2-39-11"}},"sameAs":["https://www.youtube.com/@voicesofvisionofficial442","https://www.facebook.com/Voices.of.Vision/"]}]}
 </script>
 <link rel="icon" type="image/svg+xml" href="vov_assets/favicon.svg">
 <link rel="preload" as="image" href="vov_assets/top1-01.jpg" fetchpriority="high">
@@ -295,11 +295,14 @@ a.gc,a.evt,a.post{text-decoration:none;color:inherit}
    中身は vov_assets/vov-data.js から作る。左に写真（なければ日付）、右に日付・見出し・本文 */
 .info{background:var(--bg2)}
 .info-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:36px}
-.info-list{display:grid;gap:16px}
-.info-card{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--white);box-shadow:0 4px 20px rgba(28,20,16,.07);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.info-list{display:grid;gap:18px}
+@media(min-width:960px){.info-list.is-multi{grid-template-columns:1fr 1fr}.info-list.is-multi .info-card:last-child:nth-child(odd){grid-column:1/-1}}
+.info-card{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--white);box-shadow:0 4px 20px rgba(28,20,16,.07);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .25s,transform .25s}
 a.info-card:hover{box-shadow:0 10px 32px rgba(28,20,16,.13);transform:translateY(-2px)}
 .info-ph{position:relative;min-height:168px;background:var(--burg);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.info-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* チラシは切らずに全体を見せる（A4 縦でも横長でも、幅に合わせて高さが決まる） */
+.info-ph.has-img{min-height:0;background:none;padding:16px 0 16px 16px}
+.info-ph.has-img img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;box-shadow:0 2px 12px rgba(28,20,16,.18)}
 .info-ph .d{font-family:'Noto Serif','Noto Serif JP',serif;font-size:42px;font-weight:700;line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
 .info-ph .w{font-size:12px;letter-spacing:.24em;margin-top:10px;color:var(--gold-l);font-weight:700}
 .info-body{padding:24px 30px;display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -308,13 +311,21 @@ a.info-card:hover{box-shadow:0 10px 32px rgba(28,20,16,.13);transform:translateY
 .info-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 10px;background:var(--ink);color:var(--gold-l)}
 .info-tag.notice{background:var(--burg);color:var(--white)}
 .info-title{font-family:'Noto Serif','Noto Serif JP',serif;font-size:18px;font-weight:700;color:var(--ink);line-height:1.6}
+.info-when{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.8;margin-top:8px}
 .info-text{font-size:13.5px;color:var(--ink-m);line-height:1.9;margin-top:6px}
+.info-more{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--burg);letter-spacing:.04em}
+a.info-card:hover .info-more{text-decoration:underline;text-underline-offset:4px}
+.info-all-sp{display:none}
 .info-empty{font-size:14px;color:var(--ink-l)}
 @media(max-width:640px){
   .info-card{grid-template-columns:1fr}
   .info-ph{min-height:112px}
-  .info-ph.has-img{aspect-ratio:16/9;min-height:0}
-  .info-body{padding:20px 22px}
+  .info-hd{margin-bottom:24px}
+  .info-hd .info-all-pc{display:none}
+  .info-all-sp{display:block;margin-top:28px;text-align:center}
+  .info-ph.has-img{min-height:0;padding:22px 22px 0}
+  .info-ph.has-img img{width:auto;max-width:min(100%,270px);max-height:none}
+  .info-body{padding:20px 22px 24px}
 }
 /* ヒーローの「動く」案内：Information の最新1件へ誘導 */
 .info-pill{display:flex;align-items:center;gap:10px;width:min(100%,560px);margin-bottom:22px;padding:8px 16px 8px 12px;background:rgba(24,16,12,.62);border:1px solid rgba(212,176,97,.45);color:var(--white);text-decoration:none;font-size:13px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:border-color .25s}
@@ -640,8 +651,27 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
       <p>「オーディションなし。楽譜なし。歌が好きな気持ちだけ持ってきてください。」</p>
     </div>
   </div>
-  <a href="#about" class="hero-scroll">Scroll</a>
+  <a href="#info" class="hero-scroll">Scroll</a>
 </div>
+
+<!-- ===== INFORMATION（お知らせ・イベント）===== -->
+<section class="info" id="info">
+  <div class="inner">
+    <div class="info-hd rv">
+      <div>
+        <div class="s-eye">
+          <div class="s-eye-bar"></div>
+          <span class="s-eye-t">Information</span>
+        </div>
+        <h2>最新の<em>お知らせ</em></h2>
+      </div>
+      <a href="vov_news.html" class="btn-line info-all-pc">お知らせをすべて見る →</a>
+    </div>
+    <!-- 中身は vov_assets/vov-data.js（microCMS から自動）と info.js。この1週間のお知らせ→これからのもの（日付の近い順）→前のお知らせ の順に最大4件 -->
+    <div class="info-list rv" id="info-list"></div>
+    <p class="info-all-sp"><a href="vov_news.html" class="btn-line">お知らせをすべて見る →</a></p>
+  </div>
+</section>
 
 <!-- ===== キャッチコピーバンド ===== -->
 <div class="copy-band">
@@ -738,24 +768,6 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
 
     </div>
     <a href="vov_schedule.html" class="big-cta rv">直近のイベントやリハーサル情報はこちらへ<span class="arw">→</span></a>
-  </div>
-</section>
-
-<!-- ===== INFORMATION（お知らせ・イベント）===== -->
-<section class="info" id="info">
-  <div class="inner">
-    <div class="info-hd rv">
-      <div>
-        <div class="s-eye">
-          <div class="s-eye-bar"></div>
-          <span class="s-eye-t">Information</span>
-        </div>
-        <h2>最新の<em>お知らせ</em></h2>
-      </div>
-      <a href="vov_schedule.html#events" class="btn-line">活動スケジュールを見る →</a>
-    </div>
-    <!-- 中身は vov_assets/vov-data.js（お知らせ→今後のイベントの順に最大5件） -->
-    <div class="info-list rv" id="info-list"></div>
   </div>
 </section>
 
@@ -920,38 +932,21 @@ footer{background:var(--ink);padding:64px 48px 30px;border-top:4px solid var(--g
 </footer>
 
 <script src="vov_assets/vov-data.js"></script>
+<script src="vov_assets/info.js"></script>
 <script>
-/* ===== Information（vov_assets/vov-data.js から作る）===== */
+/* ===== Information（vov-data.js の中身を info.js で並べる）===== */
 (function(){
-  const D = window.VOV_DATA || {};
-  const W = ['日','月','火','水','木','金','土'];
-  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const day = s => new Date(s + 'T00:00:00');
-  const today = new Date(); today.setHours(0,0,0,0);
-  const notices = (D.info || []).slice().sort((a,b) => a.date < b.date ? 1 : -1).map(x => Object.assign({ kind:'notice' }, x));
-  const events  = (D.events || []).filter(e => day(e.date) >= today).sort((a,b) => a.date < b.date ? -1 : 1).map(x => Object.assign({ kind:'event' }, x));
-  const items = notices.concat(events).slice(0, 5);
-  const ymd = d => d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0') + '（' + W[d.getDay()] + '）';
+  const I = window.VOV_INFO, items = I.top.slice(0, 4);
   const list = document.getElementById('info-list');
   if (list) {
-    list.innerHTML = !items.length ? '<p class="info-empty">現在お知らせはありません。</p>' : items.map(it => {
-      const d = day(it.date);
-      const tag = it.tag || (it.kind === 'notice' ? 'お知らせ' : 'イベント');
-      const sub = it.kind === 'event' ? [it.time, it.place, it.text].filter(Boolean).join('　') : (it.text || '');
-      const ph = it.image
-        ? '<div class="info-ph has-img"><img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async"></div>'
-        : '<div class="info-ph" aria-hidden="true"><span class="d">' + (d.getMonth()+1) + '/' + d.getDate() + '</span><span class="w">' + W[d.getDay()] + '</span></div>';
-      const body = '<div class="info-body"><div class="info-meta"><span class="info-tag' + (it.kind === 'notice' ? ' notice' : '') + '">' + esc(tag) + '</span><span class="info-date">' + ymd(d) + '</span></div>'
-        + '<h3 class="info-title">' + esc(it.title) + '</h3>' + (sub ? '<p class="info-text">' + esc(sub) + '</p>' : '') + '</div>';
-      const href = it.link || (it.kind === 'notice' && it.id ? 'vov_news.html#' + encodeURIComponent(it.id) : '');   // お知らせは記事ページへ
-      return href ? '<a class="info-card" href="' + esc(href) + '">' + ph + body + '</a>' : '<div class="info-card">' + ph + body + '</div>';
-    }).join('');
+    list.classList.toggle('is-multi', items.length > 1);
+    list.innerHTML = items.length ? items.map(I.card).join('') : '<p class="info-empty">現在お知らせはありません。</p>';
   }
   const pill = document.getElementById('info-pill');
   if (pill && items.length) {
-    const line = items.slice(0, 3).map(it => { const d = day(it.date); return (d.getMonth()+1) + '/' + d.getDate() + '　' + it.title; }).join('　／　');
+    const line = items.slice(0, 3).map(it => I.md(it.date) + '　' + it.title).join('　／　');
     const track = pill.querySelector('.ip-track');
-    track.innerHTML = '<span class="ip-seg">' + esc(line) + '</span><span class="ip-seg" aria-hidden="true">' + esc(line) + '</span>';
+    track.innerHTML = '<span class="ip-seg">' + I.esc(line) + '</span><span class="ip-seg" aria-hidden="true">' + I.esc(line) + '</span>';
     pill.setAttribute('aria-label', 'お知らせを見る：' + line);
     pill.hidden = false;
     const w = track.firstChild.getBoundingClientRect().width;   // 1秒に45pxほどの速さで流す

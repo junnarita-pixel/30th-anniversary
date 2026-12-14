@@ -2,13 +2,16 @@
 """vov.jp 用の専用リポジトリに入れる中身を、いまの確認用サイトから作る。
 
 使い方
-  python3 scripts/build_vov_site.py 出力先のフォルダ [--public]
+  python3 scripts/build_vov_site.py 出力先のフォルダ [--public] [--no-cname]
 
 やること
   - VOV のページ・写真・データ・同期の仕組みだけを写す（ほかの案件のファイルは写さない）
-  - TOP を index.html にも置く（https://vov.jp/ で TOP が開くように）
+  - TOP を index.html に置く（https://vov.jp/ で TOP が開くように）。vov_top.html は index へ移るだけのページにする
+  - お知らせ・活動レポートなどのデータは、いま動いている同期（30th-anniversary 側）の vov-data.js を読む。
+    読めないときは、書き出したときの控え（vov_assets/vov-data.js）で表示する。
+    専用リポジトリの側で同期を動かすようにしたら --own-data を付けて作り直す
   - canonical・og:url・サイトマップのアドレスを https://vov.jp/ に書き換える
-  - CNAME（vov.jp）を置く
+  - CNAME（vov.jp）を置く。DNS をつなぐ前に仮のアドレスで見るときは --no-cname
   - --public を付けないときは、検索に出ない設定（noindex と robots.txt の Disallow）のまま
 """
 import os, re, shutil, sys
@@ -16,6 +19,7 @@ import os, re, shutil, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = "https://junnarita-pixel.github.io/30th-anniversary/"
 NEW = "https://vov.jp/"
+LIVE_DATA = OLD + "vov_assets/vov-data.js"
 PAGES = ["vov_top.html", "vov_about.html", "vov_schedule.html", "vov_news.html", "vov_posts.html",
          "vov_history.html", "vov_gallery.html", "vov_join.html", "vov_contact.html"]
 DOCS = ["vov_docs.html", "vov_sitemap.html", "vov_update.html"]   # VOV 向けの資料。公開後も検索には出さない
@@ -23,34 +27,46 @@ DOCS = ["vov_docs.html", "vov_sitemap.html", "vov_update.html"]   # VOV 向け�
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(2)
-    out = os.path.abspath(sys.argv[1]); public = "--public" in sys.argv
-    if os.path.exists(out) and os.listdir(out) and not os.path.exists(os.path.join(out, "CNAME")):
+    out = os.path.abspath(sys.argv[1]); public = "--public" in sys.argv; own = "--own-data" in sys.argv
+    if os.path.exists(out) and os.listdir(out) and not os.path.exists(os.path.join(out, ".vov-build")):
         sys.exit(f"{out} は空でなく、前にこのスクリプトで作ったフォルダでもないので止めます")
     os.makedirs(out, exist_ok=True)
     for p in PAGES + DOCS:
-        s = open(os.path.join(SRC, p), encoding="utf-8").read().replace(OLD, NEW)
+        s = open(os.path.join(SRC, p), encoding="utf-8").read().replace(OLD + "vov_top.html", NEW).replace(OLD, NEW)
+        s = s.replace('href="vov_top.html', 'href="./')
+        if not own and p not in DOCS:
+            s = s.replace('<script src="vov_assets/vov-data.js"></script>',
+                          '<script src="vov_assets/vov-data.js"></script>\n<script src="' + LIVE_DATA + '"></script>')
         if public and p not in DOCS:
             s = re.sub(r'\s*<meta name="robots" content="noindex[^"]*">', "", s)
         open(os.path.join(out, p), "w", encoding="utf-8").write(s)
-    # TOP を index.html にも
-    top = open(os.path.join(out, "vov_top.html"), encoding="utf-8").read()
-    top = top.replace(f'<link rel="canonical" href="{NEW}vov_top.html">', f'<link rel="canonical" href="{NEW}">')
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(top)
+    # TOP は index.html に。vov_top.html（これまでのリンク）は index へ移す
+    os.replace(os.path.join(out, "vov_top.html"), os.path.join(out, "index.html"))
+    open(os.path.join(out, "vov_top.html"), "w", encoding="utf-8").write(
+        '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="UTF-8"><title>Voices of Vision</title>'
+        f'<meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="{NEW}">'
+        '<script>location.replace("./" + location.hash)</script></head><body><a href="./">Voices of Vision</a></body></html>\n')
     shutil.copytree(os.path.join(SRC, "vov_assets"), os.path.join(out, "vov_assets"), dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns(".DS_Store"))
-    os.makedirs(os.path.join(out, "scripts"), exist_ok=True)
-    shutil.copy(os.path.join(SRC, "scripts", "sync_microcms.py"), os.path.join(out, "scripts"))
-    wf = os.path.join(SRC, ".github", "workflows", "sync-microcms.yml")
-    if os.path.exists(wf):
+    if not own:      # 同期の仕組みは 30th-anniversary 側で動かすので、こちらには入れない
+        for d in (".github", "scripts"): shutil.rmtree(os.path.join(out, d), ignore_errors=True)
+    if own: os.makedirs(os.path.join(out, "scripts"), exist_ok=True)
+    if own: shutil.copy(os.path.join(SRC, "scripts", "sync_microcms.py"), os.path.join(out, "scripts"))
+    wf = None if not own else os.path.join(SRC, ".github", "workflows", "sync-microcms.yml")
+    if wf and os.path.exists(wf):
         os.makedirs(os.path.join(out, ".github", "workflows"), exist_ok=True); shutil.copy(wf, os.path.join(out, ".github", "workflows"))
     sm = open(os.path.join(SRC, "vov_sitemap.xml"), encoding="utf-8").read().replace(OLD, NEW)
     sm = sm.replace(f"<loc>{NEW}vov_top.html</loc>", f"<loc>{NEW}</loc>")
     open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(os.path.join(out, "robots.txt"), "w").write(
         "User-agent: *\nAllow: /\nSitemap: https://vov.jp/sitemap.xml\n" if public else "User-agent: *\nDisallow: /\n")
-    open(os.path.join(out, "CNAME"), "w").write("vov.jp\n")
+    cn = os.path.join(out, "CNAME")
+    if "--no-cname" in sys.argv:
+        if os.path.exists(cn): os.remove(cn)
+    else: open(cn, "w").write("vov.jp\n")
+    open(os.path.join(out, ".vov-build"), "w").write("scripts/build_vov_site.py で作ったフォルダの目印\n")
     open(os.path.join(out, ".nojekyll"), "w").write("")
-    left = [p for p in os.listdir(out) if p.endswith(".html") and OLD in open(os.path.join(out, p), encoding="utf-8").read()]
+    left = [p for p in os.listdir(out) if p.endswith(".html") and OLD in open(os.path.join(out, p), encoding="utf-8").read().replace(LIVE_DATA, "")]
     print("書き出し:", out, "／ 検索:", "公開" if public else "出ない設定のまま", "／ 古いアドレスが残ったページ:", left or "なし")
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ microCMS 側の項目（API「活動レポート」 endpoint: posts）
   photos 記事に並べる写真（複数画像）
 microCMS 側の項目（API「スケジュールの変更」 endpoint: changes）
   date   変更がある日（必須）    target 対象のリハーサル（セレクト）
-  kind   変更の種類（セレクト：お休み／時間・会場の変更／臨時のリハーサル）
+  kind   変更の種類（セレクト：お休み／自主⇔定期の入れ替え／時間・会場の変更／臨時のリハーサル）
   time   新しい時間              place  新しい会場        text  ひとこと（理由など）
 活動スケジュールの「月ごとの表」で、その日の自動の予定に重ねて表示する。
 
@@ -88,7 +88,6 @@ def convert(items):
         if tag in ("イベント", "出演"):
             rec["time"] = it.get("time", "") or ""; rec["place"] = it.get("place", "") or ""
             if it.get("body"): rec["body"] = it["body"]
-            rec.setdefault("link", "vov_schedule.html#events")
             events.append(rec)
         else:
             if it.get("body"): rec["body"] = it["body"]

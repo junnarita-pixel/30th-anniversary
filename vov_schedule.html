@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>活動・スケジュール | Voices of Vision</title>
-<meta name="description" content="VOVの定期リハーサル（木曜夜・金曜朝・U25）とイベント出演スケジュール、会場アクセスのご案内。">
+<title>活動・スケジュール | 名古屋のゴスペルクワイア Voices of Vision</title>
+<meta name="description" content="名古屋のゴスペルクワイア VOV のリハーサル日程（木曜の夜・金曜の朝・U25）と、コンサートなどのイベント・出演情報、会場へのアクセス。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6D2B3D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voices of Vision">
-<meta property="og:title" content="活動・スケジュール | Voices of Vision">
-<meta property="og:description" content="VOVの定期リハーサル（木曜夜・金曜朝・U25）とイベント出演スケジュール、会場アクセスのご案内。">
+<meta property="og:title" content="活動・スケジュール | 名古屋のゴスペルクワイア Voices of Vision">
+<meta property="og:description" content="名古屋のゴスペルクワイア VOV のリハーサル日程（木曜の夜・金曜の朝・U25）と、コンサートなどのイベント・出演情報、会場へのアクセス。">
 <meta property="og:url" content="https://junnarita-pixel.github.io/30th-anniversary/vov_schedule.html">
 <meta property="og:image" content="https://junnarita-pixel.github.io/30th-anniversary/vov_assets/top1-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -116,6 +116,8 @@ footer{background:var(--ink);padding:52px 48px 26px;border-top:1px solid rgba(21
 .fee-desc{color:rgba(251,249,245,.85);font-size:14.5px;line-height:2.1}
 .fee-desc strong{color:var(--gold-l)}
 .evt{background:var(--white);padding:24px 28px;display:grid;grid-template-columns:72px 1fr auto;gap:20px;align-items:center;border-left:4px solid transparent;box-shadow:0 3px 14px rgba(28,20,16,.06);transition:all .28s;margin-bottom:12px}
+.evt{text-decoration:none;color:inherit}
+.evt-more{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--burg)}
 .evt:hover{border-left-color:var(--gold);transform:translateX(4px)}
 .ev-mo{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase;text-align:center}
 .ev-d{font-family:'Noto Serif','Noto Serif JP',serif;font-size:34px;font-weight:700;color:var(--ink);line-height:1;text-align:center}
@@ -159,10 +161,16 @@ footer{background:var(--ink);padding:52px 48px 26px;border-top:1px solid rgba(21
 .mcal-ttl{font-weight:700;color:var(--ink);display:block;margin-bottom:2px}
 /* 更新画面の「スケジュールの変更」で、その日だけ変えた行 */
 .tg-off{background:#9B2C2C;color:var(--white)}
+.mcal-was{font-weight:700;color:var(--ink-l)}
+.mcal-was::after{content:'→';display:inline-block;margin:0 .5em;color:var(--burg)}
+.mcal-was,.mcal-was + .mcal-ttl{display:inline-block}
+.mcal-was + .mcal-ttl{margin-right:.5em}
+a.mcal-ttl{color:var(--burg);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tg-chg{background:var(--white);color:var(--burg);border:1px solid var(--burg)}
 .mcal-tb tr.is-off .mcal-ttl{text-decoration:line-through;color:var(--ink-l)}
 .mcal-tb tr.is-off td{color:var(--ink-l)}
-.mcal-chg{font-size:12.5px;color:#9B2C2C;font-weight:700}
+.mcal-chg{display:block;margin-top:4px;font-size:12.5px;color:#9B2C2C;font-weight:700}
+.mcal-sub{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-l)}
 .mcal-empty{padding:40px 26px;text-align:center;color:var(--ink-l);font-size:14px}
 .mcal-note{font-size:12.5px;color:var(--ink-l);line-height:1.9;padding:16px 26px;background:var(--paper);border-top:1px solid var(--bg3)}
 .mcal-place-sm{display:none}   /* スマホでは会場の列を隠すので、内容の欄に会場を出す */
@@ -430,13 +438,15 @@ const REHEARSALS = [
 ];
 /* イベントは vov_assets/vov-data.js にまとめてある（一覧・月表・TOP で共通） */
 const EVENTS = ((window.VOV_DATA && window.VOV_DATA.events) || []).map(e => ({
-  date: e.date, tag: e.tag || 'イベント', cls: 'tg-ev', title: e.title,
+  id: e.id, date: e.date, tag: e.tag || 'イベント', cls: 'tg-ev', title: e.title, href: 'vov_news.html#' + encodeURIComponent(e.id || ''),
   time: e.time || '', place: e.place || '', note: e.text || ''
 }));
 const DOW = ['日','月','火','水','木','金','土'];
-/* その日だけの変更（お休み・時間や会場の変更・臨時のリハーサル）。更新画面「スケジュールの変更」から入る */
+/* その日だけの変更（お休み・自主⇔定期の入れ替え・時間や会場の変更・臨時のリハーサル）。更新画面「スケジュールの変更」から入る */
 const CHANGES = (window.VOV_DATA && window.VOV_DATA.changes) || [];
-const CLS_OF = t => /朝/.test(t) ? 'tg-morn' : /U25|ユース/.test(t) ? 'tg-youth' : 'tg-night';
+/* 入れ替わることがある組み合わせ。元の名前に線を引き、その隣に変わった先の名前を出す */
+const PAIR = { '定期リハーサル':'自主リハーサル', '自主リハーサル':'定期リハーサル' };
+const SWAP_TEXT = /(自主|定期)(リハーサル|リハ)?\s*(→|⇒|➡|から)\s*(自主|定期)/;
 
 /* 直近のイベント・出演情報（今日以降を日付の早い順に） */
 (function(){
@@ -449,11 +459,32 @@ const CLS_OF = t => /朝/.test(t) ? 'tg-morn' : /U25|ユース/.test(t) ? 'tg-yo
   box.innerHTML = list.map(e => {
     const d = new Date(e.date + 'T00:00:00');
     const meta = [e.time, e.place, e.note].filter(Boolean).join('　');
-    return '<div class="evt">'
+    return '<a class="evt" href="' + esc(e.href) + '">'
       + '<div><div class="ev-d" style="font-size:26px">' + (d.getMonth()+1) + '/' + d.getDate() + '</div><div class="ev-dow">' + DOW[d.getDay()] + '</div></div>'
-      + '<div class="ev-info"><h3>' + esc(e.title) + '</h3>' + (meta ? '<p>' + esc(meta) + '</p>' : '') + '</div>'
-      + '<span class="ev-tag tg-e">' + esc(e.tag) + '</span></div>';
+      + '<div class="ev-info"><h3>' + esc(e.title) + '</h3>' + (meta ? '<p>' + esc(meta) + '</p>' : '') + '<span class="evt-more">くわしく見る →</span></div>'
+      + '<span class="ev-tag tg-e">' + esc(e.tag) + '</span></a>';
   }).join('');
+})();
+
+/* 検索エンジンにイベントの日時と会場を伝える（今日以降のイベント・出演だけ） */
+(function(){
+  const ADDR = [[/名古屋教会/, '〒450-0002 愛知県名古屋市中村区名駅2-39-11'], [/金山クリスチャンセンター/, '愛知県名古屋市中区金山2-1-3'], [/鶴舞公園/, '愛知県名古屋市昭和区鶴舞1']];
+  const page = (document.querySelector('link[rel=canonical]') || location).href.replace(/[^\/]*$/, '');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const data = ((window.VOV_DATA && window.VOV_DATA.events) || []).filter(e => new Date(e.date + 'T00:00:00') >= today && e.place).map(e => {
+    const t = String(e.time || '').match(/(\d{1,2})[:：](\d{2})/), a = ADDR.find(x => x[0].test(e.place));
+    const o = { '@context':'https://schema.org', '@type':'MusicEvent', name:e.title, startDate:e.date + (t ? 'T' + t[1].padStart(2,'0') + ':' + t[2] + ':00+09:00' : ''),
+      eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode', eventStatus:'https://schema.org/EventScheduled',
+      location:{ '@type':'Place', name:e.place, address:a ? a[1] : e.place }, url:page + 'vov_news.html#' + encodeURIComponent(e.id || ''),
+      performer:{ '@type':'MusicGroup', name:'Voices of Vision' } };
+    if (e.tag !== '出演') o.organizer = { '@type':'MusicGroup', name:'Voices of Vision', url:page };
+    if (e.image) o.image = [e.image];
+    if (e.text) o.description = e.text;
+    return o;
+  });
+  if (!data.length) return;
+  const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(data);
+  document.head.appendChild(sc);
 })();
 
 const MCAL_MIN = new Date(2026, 8, 1);   // 表示できる最初の月
@@ -468,17 +499,27 @@ function mcalRows(y, m){
     const key = y + '-' + String(m + 1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
     EVENTS.filter(e => e.date === key).forEach(e => rows.push({ d, dow, ...e }));
     const nth = Math.floor((d - 1) / 7) + 1;   // その月で何回目の曜日か
-    const auto = REHEARSALS.filter(r => r.dow === dow && r.nth.includes(nth)).map(r => ({ d, dow, ...r }));
-    CHANGES.filter(c => c.date === key).forEach(c => {
-      const hit = auto.find(r => r.title === c.target || (/U25|ユース/.test(c.target) && /U25/.test(r.title)));
-      if (/休/.test(c.kind) && hit) {
+    const auto = REHEARSALS.filter(r => r.dow === dow && r.nth.includes(nth)).map(r => ({ d, dow, ...r, time0:r.time, place0:r.place }));
+    /* 同じ日に「お休み」と「臨時」が両方あるときは、臨時（行うほう）を後に重ねて1行にまとめる */
+    const order = c => /休/.test(c.kind) ? 0 : /入れ替え|入替/.test(c.kind) ? 2 : 1;
+    CHANGES.filter(c => c.date === key).sort((a, b) => order(a) - order(b)).forEach(c => {
+      const same = t => r => r.title === t || (/U25|ユース/.test(t) && /U25/.test(r.title));
+      const hit = auto.find(same(c.target));
+      const other = PAIR[c.target] && auto.find(same(PAIR[c.target]));
+      const swap = /入れ替え|入替/.test(c.kind) ? (hit || other)
+                 : /臨時/.test(c.kind) && !hit ? other                                            // 自主の日に「定期」の臨時（逆も）＝入れ替え
+                 : /臨時|変更/.test(c.kind) && hit && SWAP_TEXT.test(c.text || '') ? hit : null;   // ひとことに「自主→定期」と書いた場合
+      if (swap && PAIR[swap.title]) {
+        const to = PAIR[swap.title], base = REHEARSALS.find(r => r.title === to) || {};
+        Object.assign(swap, { off:false, was:swap.title, title:to, tag:'変更', cls:'tg-chg', note:base.note || '', time:c.time || swap.time0, place:c.place || swap.place0, chg:c.text || '' });
+      } else if (/休/.test(c.kind) && hit) {
         Object.assign(hit, { off:true, tag:'お休み', cls:'tg-off', time:'お休み', place:'', chg:c.text || '' });
-      } else if (/変更/.test(c.kind) && hit) {
-        Object.assign(hit, { tag:'変更', cls:'tg-chg', time:c.time || hit.time, place:c.place || hit.place, chg:c.text || '' });
+      } else if (hit) {
+        Object.assign(hit, { off:false, tag:'変更', cls:'tg-chg', time:c.time || hit.time0, place:c.place || hit.place0, chg:c.text || '' });
       } else {
         // 臨時のリハーサル、または決まった予定にない日の変更
         auto.push({ d, dow, title:c.target || 'リハーサル', tag:/休/.test(c.kind) ? 'お休み' : '臨時', cls:/休/.test(c.kind) ? 'tg-off' : 'tg-chg',
-                    off:/休/.test(c.kind), time:/休/.test(c.kind) ? 'お休み' : (c.time || ''), place:c.place || '', note:'', chg:c.text || '' });
+                    off:/休/.test(c.kind), time:/休/.test(c.kind) ? 'お休み' : (c.time || ''), time0:c.time || '', place:c.place || '', place0:c.place || '', note:'', chg:c.text || '' });
       }
     });
     auto.forEach(r => rows.push(r));
@@ -500,11 +541,12 @@ function mcalRender(){
     rows.map(r =>
       '<tr' + ((r.dow === 0 || r.off) ? ' class="' + [r.dow === 0 ? 'is-sun' : '', r.off ? 'is-off' : ''].join(' ').trim() + '"' : '') + '>' +
       '<td class="mcal-dt">' + r.d + '<span class="mcal-dow">（' + DOW[r.dow] + '）</span></td>' +
-      '<td><span class="mcal-ttl">' + esc(r.title) + '</span>' +
+      '<td>' + (r.was ? '<s class="mcal-was">' + esc(r.was) + '</s>' : '') +
+        (r.href ? '<a class="mcal-ttl" href="' + esc(r.href) + '">' + esc(r.title) + '</a>' : '<span class="mcal-ttl">' + esc(r.title) + '</span>') +
         '<span class="mcal-tag ' + r.cls + '">' + esc(r.tag) + '</span>' +
         (r.place ? '<span class="mcal-place-sm">会場：' + esc(r.place) + '</span>' : '') +
-        (r.chg ? '<br><span class="mcal-chg">' + esc(r.chg) + '</span>' : '') +
-        (r.note && !r.off ? '<br><span style="font-size:12.5px;color:var(--ink-l)">' + esc(r.note) + '</span>' : '') +
+        (r.chg ? '<span class="mcal-chg">' + esc(r.chg) + '</span>' : '') +
+        (r.note && !r.off ? '<span class="mcal-sub">' + esc(r.note) + '</span>' : '') +
       '</td>' +
       '<td>' + esc(r.time || '—') + '</td>' +
       '<td>' + esc(r.place || '—') + '</td>' +
@@ -557,7 +599,7 @@ document.querySelectorAll('a').forEach(a=>{a.addEventListener('click',e=>{
   const W = ['日','月','火','水','木','金','土'];
   ul.innerHTML = items.map(it => {
     const d = new Date(it.date + 'T00:00:00');
-    const href = it.link || ('vov_news.html#' + encodeURIComponent(it.id || ''));
+    const href = 'vov_news.html#' + encodeURIComponent(it.id || '');   // 1件ごとの記事へ
     return '<li><a href="' + esc(href) + '"><span class="news-mini-date">' + d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0') + '（' + W[d.getDay()] + '）</span><span class="news-mini-title">' + esc(it.title) + '</span></a></li>';
   }).join('');
   wrap.hidden = false;
