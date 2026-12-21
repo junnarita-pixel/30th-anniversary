@@ -4,7 +4,7 @@
    このファイルは microCMS（https://voices-of-vision.microcms.io）の内容から
    scripts/sync_microcms.py が自動で作ります。手で直しても次の同期で戻るので、
    書き換えは microCMS で行ってください。
-   最終同期: 2026-12-14 20:28（microCMS）
+   最終同期: 2026-12-21 14:17（microCMS）
    ===================================================================== */
 window.VOV_DATA = {
   info: [
@@ -91,19 +91,19 @@ window.VOV_DATA = {
     "kind": "お休み"
   },
   {
+    "id": "auxnphmjz",
+    "date": "2027-01-07",
+    "target": "自主リハーサル",
+    "kind": "お休み",
+    "text": "この日の自主リハはHiroco's MOVIE LOUNGEとしてhirocoおすすめ映画をみんなで観賞しよう♪"
+  },
+  {
     "id": "xa7t26z8lf",
     "date": "2027-01-07",
     "target": "自主リハーサル",
     "kind": "臨時のリハーサル",
     "time": "19:00 〜 21:00",
     "place": "在日大韓基督教会 名古屋教会 7F",
-    "text": "この日の自主リハはHiroco's MOVIE LOUNGEとしてhirocoおすすめ映画をみんなで観賞しよう♪"
-  },
-  {
-    "id": "auxnphmjz",
-    "date": "2027-01-07",
-    "target": "自主リハーサル",
-    "kind": "お休み",
     "text": "この日の自主リハはHiroco's MOVIE LOUNGEとしてhirocoおすすめ映画をみんなで観賞しよう♪"
   },
   {
