@@ -75,7 +75,7 @@ def first(v):
 def image_url(img):
     if not img or not isinstance(img, dict) or not img.get("url"):
         return ""
-    return img["url"] + "?w=1600&q=80"          # microCMS の画像は URL に ?w= を付けると縮小して配信される
+    return img["url"] + "?w=1600&q=80&fm=webp"          # microCMS の画像は URL に ?w= を付けると縮小して配信される
 
 def convert(items):
     info, events = [], []
