@@ -24,7 +24,7 @@ OLD = "https://junnarita-pixel.github.io/30th-anniversary/"
 NEW = "https://vov.jp/"
 LIVE_DATA = OLD + "vov_assets/vov-data.js"
 PAGES = ["vov_top.html", "vov_about.html", "vov_schedule.html", "vov_news.html", "vov_posts.html",
-         "vov_history.html", "vov_gallery.html", "vov_join.html", "vov_contact.html"]
+         "vov_history.html", "vov_gallery.html", "vov_join.html", "vov_contact.html", "vov_privacy.html"]
 DOCS = ["vov_docs.html", "vov_sitemap.html", "vov_update.html"]   # VOV 向けの資料。公開用には入れず、確認用サイトにだけ置く
 
 # ないアドレスを開いたときの画面。どの深さのアドレスでも出るので、リンクはすべて / から書く
